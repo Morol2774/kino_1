@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIRE FILM — продакшн-студия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+      --bg: #0b0b0e;
+    --bg-alt: #101117;
+    --bg-card: #131314;
+    --cream: #dfebf1;
+    --muted: #c7d0da;
+    --gold: #919de6d4;
+    --gold-dim: #3d5f8a;
+    --burgundy: #1f336e;
+    --line: rgba(241, 236, 223, 0.12);
+    --maxw: 1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.28em;
+    font-size:12px;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:28px;height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  h1,h2,h3{
+    font-family:'Bebas Neue', sans-serif;
+    font-weight:400;
+    letter-spacing:.02em;
+    line-height:1.05;
+    text-transform:uppercase;
+  }
+  h2{font-size:clamp(34px,5vw,54px);}
+  h3{font-size:22px;letter-spacing:.03em;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 30px;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    border:1px solid var(--gold);
+    color:var(--cream);
+    transition:.3s ease;
+    white-space:nowrap;
+  }
+  .btn.solid{background:var(--gold);color:#141210;}
+  .btn.solid:hover{background:transparent;color:var(--gold);}
+  .btn:not(.solid):hover{background:var(--gold);color:#141210;}
+  .btn-text{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+    border-bottom:1px solid var(--gold-dim);
+    padding-bottom:4px;
+  }
+  .btn-text:hover{color:var(--cream);border-color:var(--cream);}
+
+  /* sprocket divider - signature element */
+  .sprocket{
+    display:flex;
+    justify-content:space-between;
+    padding:0 6px;
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+  .sprocket span{
+    width:6px;height:6px;
+    background:var(--line);
+    border-radius:1px;
+  }
+
+  /* HEADER */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    padding:22px 0;
+    transition:.35s ease;
+    background:linear-gradient(to bottom, rgba(14,13,11,0.85), transparent);
+  }
+  header.scrolled{
+    background:rgba(14,13,11,0.94);
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:24px;
+    letter-spacing:.1em;
+  }
+  .logo span{color:var(--gold);}
+  nav ul{display:flex;gap:38px;}
+  nav a{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav a::after{
+    content:'';
+    position:absolute;left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--gold);
+    transition:.3s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .header-cta{display:flex;align-items:center;gap:28px;}
+  .burger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    z-index:110;
+  }
+  .burger span{width:26px;height:1px;background:var(--cream);transition:.3s;}
+  .burger.active span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .burger.active span:nth-child(2){opacity:0;}
+  .burger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;inset:0;
+    background:var(--bg);
+    z-index:99;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:36px;
+    transform:translateY(-100%);
+    transition:transform .4s ease;
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:34px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    background:
+      linear-gradient(180deg, rgba(14,13,11,.55), rgba(14,13,11,.9) 80%),
+      url('https://picsum.photos/id/1040/1800/1200') center/cover no-repeat;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;left:0;top:0;bottom:0;width:34px;
+    background-image: radial-gradient(circle, rgba(241,236,223,.35) 2.5px, transparent 2.6px);
+    background-size: 34px 34px;
+    background-position: center;
+    opacity:.5;
+  }
+  .hero::after{
+    content:'';
+    position:absolute;right:0;top:0;bottom:0;width:34px;
+    background-image: radial-gradient(circle, rgba(241,236,223,.35) 2.5px, transparent 2.6px);
+    background-size: 34px 34px;
+    background-position: center;
+    opacity:.5;
+  }
+  .hero-inner{max-width:760px;padding:0 32px;margin:0 auto;width:100%;}
+  .hero h1{font-size:clamp(46px,8vw,88px);margin-bottom:26px;}
+  .hero p{color:var(--muted);max-width:520px;margin-bottom:38px;font-size:16px;}
+  .hero-buttons{display:flex;gap:18px;flex-wrap:wrap;}
+  .scroll-cue{
+    position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  .scroll-cue .line{width:1px;height:40px;background:var(--line);position:relative;overflow:hidden;}
+  .scroll-cue .line::after{
+    content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
+    background:var(--gold);
+    animation:scrollmove 2s ease-in-out infinite;
+  }
+  @keyframes scrollmove{
+    0%{top:-100%;} 50%{top:0%;} 100%{top:100%;}
+  }
+
+  section{padding:130px 0;position:relative;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:40px;margin-bottom:64px;flex-wrap:wrap;
+  }
+  .section-head .left{max-width:600px;}
+  .section-head p{color:var(--muted);margin-top:18px;font-size:15px;}
+
+  /* ABOUT */
+  #about{background:var(--bg-alt);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+  }
+  .about-images{position:relative;min-height:420px;}
+  .about-images img.img-back{
+    width:78%;
+    filter:grayscale(.35) contrast(1.05);
+    border:1px solid var(--line);
+  }
+  .about-images img.img-front{
+    width:56%;
+    position:absolute;
+    right:0;bottom:-40px;
+    border:6px solid var(--bg-alt);
+    filter:grayscale(.35) contrast(1.05);
+  }
+  .about-text p{color:var(--muted);margin-bottom:20px;font-size:15.5px;}
+  .about-stats{
+    display:flex;gap:44px;margin-top:36px;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+  }
+  .about-stats div strong{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:38px;color:var(--gold);display:block;
+  }
+  .about-stats div span{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);}
+
+  /* SERVICES */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--bg);
+    padding:44px 32px;
+    transition:.35s ease;
+    position:relative;
+  }
+  .service-card:hover{background:var(--bg-card);}
+  .service-num{
+    font-family:'Bebas Neue',sans-serif;
+    color:var(--gold-dim);
+    font-size:14px;
+    letter-spacing:.1em;
+    margin-bottom:26px;
+    display:block;
+  }
+  .service-card h3{margin-bottom:14px;}
+  .service-card p{color:var(--muted);font-size:14.5px;}
+
+  /* PORTFOLIO */
+  #portfolio{background:var(--bg-alt);}
+  .portfolio-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2px;
+  }
+  .portfolio-item{
+    position:relative;
+    overflow:hidden;
+    aspect-ratio:4/3;
+  }
+  .portfolio-item img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(.6) brightness(.75);
+    transition:transform .6s ease, filter .6s ease;
+  }
+  .portfolio-item:hover img{transform:scale(1.06);filter:grayscale(0) brightness(.85);}
+  .portfolio-overlay{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:34px;
+    background:linear-gradient(to top, rgba(14,13,11,.92), transparent 60%);
+  }
+  .portfolio-overlay .idx{
+    font-family:'Bebas Neue',sans-serif;color:var(--gold);
+    font-size:14px;letter-spacing:.15em;margin-bottom:8px;
+  }
+  .portfolio-overlay h3{margin-bottom:8px;}
+  .portfolio-overlay p{color:var(--muted);font-size:13.5px;max-width:360px;}
+
+  /* CONTACT */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:70px;
+  }
+  .contact-info p{color:var(--muted);margin-bottom:34px;max-width:420px;}
+  .contact-item{
+    display:flex;flex-direction:column;gap:4px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+  }
+  .contact-item:last-of-type{border-bottom:1px solid var(--line);}
+  .contact-item span.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+  .contact-item span.value{font-size:16px;}
+
+  form{display:flex;flex-direction:column;gap:22px;}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  .field label{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);}
+  .field input, .field textarea{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line);
+    padding:10px 2px;
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    font-size:15px;
+    outline:none;
+    transition:.3s ease;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--gold);}
+  .field textarea{resize:vertical;min-height:90px;}
+  form .btn{align-self:flex-start;margin-top:10px;border:none;cursor:pointer;font-family:inherit;}
+
+  /* FOOTER */
+  footer{
+    background:#0a0908;
+    padding:60px 0 30px;
+    border-top:1px solid var(--line);
+  }
+  .footer-top{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:26px;
+    padding-bottom:36px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:26px;
+  }
+  .footer-social{display:flex;gap:22px;}
+  .footer-social a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .footer-social a:hover{color:var(--gold);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;
+    font-size:12px;color:var(--muted);flex-wrap:wrap;gap:10px;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:980px){
+    .about-grid{grid-template-columns:1fr;}
+    .about-images{margin-bottom:20px;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:768px){
+    nav, .header-cta .btn{display:none;}
+    .burger{display:flex;}
+    section{padding:90px 0;}
+    .about-images{min-height:320px;}
+    .portfolio-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+    .section-head{flex-direction:column;align-items:flex-start;}
+    .hero-buttons{flex-direction:column;align-items:flex-start;}
+    .about-stats{flex-wrap:wrap;gap:28px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .scroll-cue .line::after{animation:none;}
+    .portfolio-item img{transition:none;}
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="#home" class="logo">NOIRE<span>FILM</span></a>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Service</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a href="#contact" class="btn solid">Contact us</a>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Service</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">HOME-some text</div>
+    <h1>Lorem ipsum dolor</h1><br>elit urn semper quam</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames diam est et quam a vel diam bibendum enim eu.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn solid">Contact us</a>
+      <a href="#services" class="btn">Services</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-images">
+      <img class="img-back" src="https://picsum.photos/id/1035/700/800" alt="Съёмочная площадка">
+      <img class="img-front" src="https://picsum.photos/id/1043/500/600" alt="Работа оператора">
+    </div>
+    <div class="about-text">
+      <div class="eyebrow">ABOUT</div>
+      <h2>Lorem ipsum dolor sit amet consectetur adipiscing elit</h2>
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra in lectus mauris est elementum in lectus curabitur vivamus sit eget adipiscing pellentesque neque montes.</p>
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra ipsum dolor  mauris est elementum in lectus curabitur ipsum dolor  eget adipiscing.</p>
+      <a href="#portfolio" class="btn-text">Portfolio →</a>
+      <div class="about-stats">
+        <div><strong>120+</strong><span>Vivamus sit </span></div>
+        <div><strong>14</strong><span>Ipsum dolor </span></div>
+        <div><strong>38</strong><span>Mauris</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="left">
+        <div class="eyebrow">SERVICES</div>
+        <h2>Adipiscing elit lectus dapibus</h2>
+      </div>
+      <p style="max-width:360px;color:var(--muted);font-size:15px;">Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra in lectus mauris est elementum.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <h3>Adipiscing elit lectus dapibus</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <h3>Adipiscing elit lectus dapibus</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <h3>Adipiscing elit lectus dapibus</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <h3>Elit lectus</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="left">
+        <div class="eyebrow">PORTFOLIO</div>
+        <h2>Amet consectetur adipiscin</h2>
+      </div>
+      <a href="#contact" class="btn">Contact us</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="portfolio-grid">
+      <a class="portfolio-item" href="#">
+        <img src="https://picsum.photos/id/1011/900/700" alt="Проект: Полнометражный фильм">
+        <div class="portfolio-overlay">
+          <div class="idx">01 / 04</div>
+          <h3>Amet consectetur</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames.</p>
+        </div>
+      </a>
+      <a class="portfolio-item" href="#">
+        <img src="https://picsum.photos/id/1005/900/700" alt="Проект: Документальный сериал">
+        <div class="portfolio-overlay">
+          <div class="idx">02 / 04</div>
+          <h3>Amet consectetur</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames.</p>
+        </div>
+      </a>
+      <a class="portfolio-item" href="#">
+        <img src="https://picsum.photos/id/1025/900/700" alt="Проект: Рекламный ролик">
+        <div class="portfolio-overlay">
+          <div class="idx">03 / 04</div>
+          <h3>Amet consectetur</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames.</p>
+        </div>
+      </a>
+      <a class="portfolio-item" href="#">
+        <img src="https://picsum.photos/id/1015/900/700" alt="Проект: Музыкальный клип">
+        <div class="portfolio-overlay">
+          <div class="idx">04 / 04</div>
+          <h3>Amet consectetur</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <div class="eyebrow">CONTACT</div>
+      <h2>Sit amet consectetur adipiscing?</h2>
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit eu eget egestas velit fermentum quis feugiat non sit porta malesuada.</p>
+      <div class="contact-item">
+        <span class="label">Email</span>
+        <span class="value">hello@noirefilm.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="label">Phone</span>
+        <span class="value">+1 (000) 000-00-00</span>
+      </div>
+      <div class="contact-item">
+        <span class="label">Address</span>
+        <span class="value">Toronto, ON, CA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#home" class="logo">NOIRE<span>FILM</span></a>
+      <div class="footer-social">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Linkedin</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NoireFilm Studio. Lorem ipsum dolor sit amet consectetur adipiscing elit eu eget .</span>
+      <span>Toronto, ON, CA · hello@noirefilm.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
